@@ -6,10 +6,9 @@ Check the pulse of everything :)
 
 `pulso` is a Prometheus-compatible monitoring server in Go, using only the
 standard library. It scrapes targets in the Prometheus and OpenMetrics text
-formats, accepts remote write, stores samples in its own time-series
-database, answers PromQL through the Prometheus HTTP API, and evaluates
-recording and alerting rules. Grafana connects to it as if it were
-Prometheus.
+formats, accepts remote write, stores samples in its own time-series database,
+answers PromQL through the Prometheus HTTP API, and evaluates recording and
+alerting rules. Grafana connects to it as if it were Prometheus.
 
 ## Why?
 
@@ -28,21 +27,21 @@ A storage engine and a query engine, both from scratch:
 - Ingestion of a million samples per second across 10 million active series,
   including samples that arrive out of order within a window
 - An inverted index for label matchers, including regular expressions
-- A PromQL engine with Prometheus's exact semantics: staleness, lookback,
-  `rate` extrapolation, subqueries, and native histograms
+- A PromQL engine with Prometheus's exact semantics: staleness, lookback, `rate`
+  extrapolation, subqueries, and native histograms
 
 ## Verifiable
 
 - The official PromQL compliance tester (from the Prometheus compliance
   repository) reports 100% for `pulso`.
-- The test scripts from Prometheus's own PromQL test data pass when run
-  against `pulso`'s engine.
+- The test scripts from Prometheus's own PromQL test data pass when run against
+  `pulso`'s engine.
 - Grafana's Prometheus data source works with `pulso` unchanged.
 - A published benchmark shows a million samples per second ingested across 10
-  million series, with out-of-order samples, on one machine, and the numbers
-  are rerun in CI.
-- Killing the process at random points during ingestion and compaction loses
-  no sample acknowledged by remote write.
+  million series, with out-of-order samples, on one machine, and the numbers are
+  rerun in CI.
+- Killing the process at random points during ingestion and compaction loses no
+  sample acknowledged by remote write.
 
 ## Scope
 
